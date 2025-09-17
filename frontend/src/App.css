@@ -1,0 +1,192 @@
+/* frontend/src/App.css - Dark Theme v2 with Highlighted Borders */
+
+/* ---------------------------
+   Variables & base settings
+   --------------------------- */
+:root {
+  --bg: #0f0f11;
+  --bg-alt: #18181b;
+  --card: #1f1f23;
+  --muted: #a1a1aa;
+  --primary: #06b6d4;
+  --secondary: #a855f7;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --radius: 12px;
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+  --max-width: 980px;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at top left, #0f0f11 0%, #141418 40%, #0f0f11 100%);
+  color: #f4f4f5;
+  line-height: 1.5;
+}
+
+/* ---------------------------
+   Container & title
+   --------------------------- */
+.container {
+  max-width: var(--max-width);
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(6, 182, 212, 0.4); /* brighter border */
+}
+
+h1 {
+  margin: 0 0 22px 0;
+  text-align: center;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+/* ---------------------------
+   Form
+   --------------------------- */
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 2px solid rgba(168, 85, 247, 0.4); /* purple highlight */
+  background: var(--bg-alt);
+  color: #f4f4f5;
+  font-size: 15px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
+  outline: none;
+}
+
+/* Centered submit button */
+.submit-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+button[type="submit"] {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(168, 85, 247, 0.5);
+}
+
+/* ---------------------------
+   Posts list
+   --------------------------- */
+.posts {
+  display: grid;
+  gap: 18px;
+}
+
+.post {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  border: 2px solid rgba(6, 182, 212, 0.4);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.post:hover {
+  transform: translateY(-3px);
+  border-color: var(--secondary);
+}
+
+.post h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: var(--secondary);
+}
+
+.post p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+
+.post small {
+  display: block;
+  margin-top: 6px;
+  color: #71717a;
+  font-size: 12px;
+}
+
+/* Actions */
+.post-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.post-actions button {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+}
+
+.post-actions button:first-child {
+  background: var(--success);
+  color: #fff;
+}
+
+.post-actions button:last-child {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------------------------
+   Posts list (grid layout)
+   --------------------------- */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* responsive square grid */
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.post {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  border: 2px solid rgba(6, 182, 212, 0.4);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+
+  /* Make them look like square-ish cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;   /* adjust as needed */
+}
